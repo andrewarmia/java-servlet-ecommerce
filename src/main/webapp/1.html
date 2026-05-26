@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elexy - The Future of Shopping</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #2c5364 80%);
+            color: #e0e0e0;
+        }
+        .navbar {
+            background: rgba(10, 10, 30, 0.95) !important;
+            box-shadow: 0 2px 16px #00eaff44;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: #00eaff !important;
+            text-shadow: 0 0 8px #00eaff99;
+        }
+        .nav-link, .btn-admin {
+            color: #e0e0e0 !important;
+            font-weight: 500;
+        }
+        .btn-admin {
+            background: #00eaff;
+            color: #181a1b !important;
+            border-radius: 20px;
+            margin-left: 10px;
+            font-weight: bold;
+            box-shadow: 0 0 8px #00eaff99;
+            transition: background 0.2s;
+        }
+        .btn-admin:hover {
+            background: #00bcd4;
+        }
+        .hero {
+            background: linear-gradient(120deg, #00eaff99 0%, #181a1b 100%);
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            z-index: 2;
+            position: relative;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -80px; left: -80px; width: 300px; height: 300px;
+            background: #00eaff44;
+            filter: blur(60px);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 16px #00eaff99;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+        .btn-shop {
+            background: #00eaff;
+            color: #181a1b;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 0.75rem 2rem;
+            box-shadow: 0 0 16px #00eaff99;
+            transition: background 0.2s;
+        }
+        .btn-shop:hover {
+            background: #00bcd4;
+        }
+        .section-title {
+            color: #00eaff;
+            text-shadow: 0 0 8px #00eaff99;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+        .product-card {
+            background: rgba(30, 40, 60, 0.85);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px #00eaff22;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 8px 32px #00eaff55;
+        }
+        .product-card img {
+            border-radius: 18px 18px 0 0;
+            max-height: 180px;
+            object-fit: cover;
+        }
+        .category-card {
+            background: rgba(20, 30, 50, 0.8);
+            border: 1px solid #00eaff33;
+            border-radius: 16px;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 12px #00eaff22;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .category-card:hover {
+            box-shadow: 0 4px 24px #00eaff55;
+            transform: translateY(-4px) scale(1.03);
+        }
+        .category-card i {
+            font-size: 2.5rem;
+            color: #00eaff;
+            margin-bottom: 1rem;
+        }
+        .testimonial {
+            background: rgba(30, 40, 60, 0.85);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 12px #00eaff22;
+        }
+        .testimonial .fa-star {
+            color: #00eaff;
+        }
+        .newsletter {
+            background: linear-gradient(120deg, #00eaff33 0%, #181a1b 100%);
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 2px 16px #00eaff22;
+        }
+        .footer {
+            background: #101113;
+            color: #00eaff;
+            padding: 24px 0 12px 0;
+            margin-top: 40px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Elexy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#newsletter">Newsletter</a></li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a></li>
+        <li class="nav-item">
+            <a class="btn btn-admin" href="admin/adminLogin.jsp"><i class="fas fa-user-shield"></i> Admin Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Welcome to <span style="color:#00eaff;">Elexy</span></h1>
+        <p>The Future of Online Shopping. Discover the latest in smart tech, fashion, and more!</p>
+        <a href="#shop" class="btn btn-shop btn-lg mt-3">Shop Now</a>
+    </div>
+</div>
+
+<!-- Products Section -->
+<div class="container my-5" id="shop">
+    <h2 class="section-title text-center">Featured Products</h2>
+    <div class="row" id="product-list"></div>
+</div>
+
+<!-- Categories Section -->
+<div class="container my-5" id="categories">
+    <h2 class="section-title text-center">Shop by Category</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="category-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h5>Smartphones</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="category-card">
+                <i class="fas fa-headphones"></i>
+                <h5>Audio</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="category-card">
+                <i class="fas fa-laptop"></i>
+                <h5>Laptops</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="category-card">
+                <i class="fas fa-clock"></i>
+                <h5>Wearables</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="container my-5" id="testimonials">
+    <h2 class="section-title text-center">What Our Customers Say</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="testimonial">
+                <p>"Elexy has the best tech deals! Fast shipping and amazing support."</p>
+                <div>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <small>- Alex P.</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="testimonial">
+                <p>"I love the futuristic design and easy navigation. Highly recommended!"</p>
+                <div>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <small>- Maria S.</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="testimonial">
+                <p>"Great selection of products and the wishlist feature is awesome."</p>
+                <div>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <small>- John D.</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Newsletter Section -->
+<div class="container my-5" id="newsletter">
+    <div class="newsletter text-center">
+        <h2 class="section-title">Stay Updated!</h2>
+        <p>Subscribe to our newsletter for exclusive offers and the latest news.</p>
+        <form class="row justify-content-center">
+            <div class="col-md-6 col-10">
+                <input type="email" class="form-control form-control-lg mb-2" placeholder="Enter your email" required>
+            </div>
+            <div class="col-md-2 col-10">
+                <button type="submit" class="btn btn-shop btn-lg w-100">Subscribe</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>&copy; 2025 Elexy. All rights reserved. | Designed for the future.</p>
+</div>
+
+<script>
+    // Demo products
+    const products = [
+        { id: 1, name: "Smartphone X", price: 599.99, img: "images/product1.jpg" },
+        { id: 2, name: "Wireless Headphones", price: 89.99, img: "images/product2.jpg" },
+        { id: 3, name: "Gaming Keyboard", price: 45.50, img: "images/product3.jpg" },
+        { id: 4, name: "Smartwatch Pro", price: 149.00, img: "images/product4.jpg" }
+    ];
+
+    const productList = document.getElementById("product-list");
+
+    products.forEach(p => {
+        const col = document.createElement("div");
+        col.className = "col-md-3 mb-4";
+        col.innerHTML = `
+            <div class="card product-card">
+                <img src="${p.img}" class="card-img-top" alt="${p.name}">
+                <div class="card-body">
+                    <h5 class="card-title">${p.name}</h5>
+                    <p class="card-text">$${p.price.toFixed(2)}</p>
+                    <button class="btn btn-shop w-100" onclick="addToCart(${p.id})">Add to Cart</button>
+                </div>
+            </div>
+        `;
+        productList.appendChild(col);
+    });
+
+    function addToCart(productId) {
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        cart.push(productId);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        document.getElementById('cart-count').textContent = cart.length;
+        alert("Added to cart!");
+    }
+
+    // On page load, show cart count
+    window.onload = () => {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        document.getElementById('cart-count').textContent = cart.length;
+    };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
